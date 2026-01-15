@@ -1,0 +1,17 @@
+import os
+import sys
+import platform
+import subprocess
+
+def copy_text_file_to_clipboard(file_path):
+    if platform.system() == 'Darwin':
+        subprocess.run(['pbcopy'], input=open(file_path, 'rb').read())
+    elif platform.system() == 'Windows':
+        if sys.getwindowsversion().major >= 10:
+            subprocess.run(['clip.exe"], input=open(file_path, 'rb').read(), check=True)
+        else:
+            raise Exception('Windows version not supported')
+    elif platform.system() == 'Linux':
+        subprocess.run(['xclip', '-selection', 'clipboard'], input=open(file_path, 'rb')
+    else:
+        raise Exception('Unsupported platform')
